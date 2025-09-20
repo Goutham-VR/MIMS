@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form action="" method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+    <table border="1" align="center">
+        <tr>
+            <td>Name</td>
+            <td><input type="text" name="txtname" id="" placeholder="Enter Name" required
+                 title="Name Allows Only Alphabets,Spaces and First Letter Must Be Capital Letter" pattern="^[A-Z]+[a-zA-Z ]*$"/></td>
+        </tr>
+        <tr>
+            <td>Email</td>
+            <td><input type="email" name="txt_mail" id="" placeholder="Enter Email" required></td>
+        </tr>
+        <tr>
+            <td>Designation</td>
+            <td><select name="txt_designation" id="">
+                <option value="">Select Designation</option>
+                 {% for i in des %}
+                <option value="{{i.id}}">{{i.designation_name}}</option>
+                {% endfor %}
+         
+            </select></td>
+        </tr>
+        <tr>
+            <td>Password</td>
+            <td><input type="password" name="txt_pwd" id="" value="{{editdata.soldier_password}}" placeholder="Enter Password" required></td>
+        </tr>
+        <tr>
+            <td colspan="2" align="center"><input type="submit" value="SUBMIT"></td>
+            
+        </tr>
+        </table>
+         <br/>
+        <table border="1" align="center">
+            <tr>
+                <td>SL NO</td>
+                <td>Name</td>
+                <td>Email</td>
+                <td>Designation</td>
+                <td>Action</td>
+            </tr>
+            {% for i in sol %}
+            <tr>
+                <td>{{forloop.counter}}</td>
+                <td>{{i.soldier_name}}</td>
+                <td>{{i.soldier_mail}}</td>
+                <td>{{i.designation.designation_name}}</td>
+                <td><a href="{% url 'Commander:delsol' i.id %}">Delete</a>
+                    <a href="{% url 'Commander:editsol' i.id %}">Edit</a></td>
+            </tr>
+            {% endfor %}
+        </table>
+    
+    </form>
+</body>
+</html>
+{% if msg %}
+<script>
+    alert("{{msg}}");
+    window.location="{% url 'Commander:Soldier' %}"
+</script>
+{% endif %}

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mail</title>
+</head>
+<body>
+    <form action="" method="post" >
+        {% csrf_token %}
+            <table border="1" align="center">
+                <tr>
+                    <td>To</td>
+                    <td><input type="mail" name="txt_mail" id="" placeholder="Enter To" required></td>
+                </tr>
+                <tr>
+                    <td>Subject</td>
+                    <td><input type="text" name="txt_subject" id="" placeholder="Enter Subject" required></td>
+                </tr>
+                <tr>
+                    <td>Content</td>
+                    <td><textarea name="txt_content" id="" placeholder="Enter Content" required></textarea></td>
+                </tr>
+                <tr>
+                    <td>File</td>
+                    <td><input type="file" name="file_mail" id="" placeholder="Enter File" ></td>
+                </tr>
+                <tr>
+                    <td colspan="2" align="center"><input type="submit" value="SUBMIT"></td>
+                </tr>
+        </table>
+    </form>
+    <br>
+    <table align="center" border="1">
+        <tr>
+                <td>SL No</td>
+                <td>To</td>
+                <td>Subject</td>
+                <td>Content</td>
+                <td>File</td>
+                <td>Date</td>
+            </tr>
+
+            {% for i in ml %}
+            <tr>
+                <td>{{forloop.counter}}</td>
+                <td>{{i.mail_to}}</td>
+                <td>{{i.mail_subject}}</td>
+                <td>{{i.mail_content}}</td>
+                <td>{{i.mail_file}}</td>
+                <td>{{i.mail_date}}</td>
+                <td></td>
+            </tr>
+            {% endfor %}
+        </table>
+      </form>
+    
+</body>
+</html>
+{% if msg %}
+<script>
+    alert("{{msg}}");
+    window.location="{% url 'Commander:Mail' %}"
+</script>
+{% endif %}
+</body>
+</html>

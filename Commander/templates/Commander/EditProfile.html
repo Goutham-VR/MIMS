@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form action="" method="post">
+        {% csrf_token %}
+        <table border="1" align="center">
+            <tr>
+                <td>Name</td>
+                <td><input type="text" name="txt_name" id="" value="{{data.commander_name}}" placeholder="Enter Name" required
+                     title="Name Allows Only Alphabets,Spaces and First Letter Must Be Capital Letter" pattern="^[A-Z]+[a-zA-Z ]*$"/></td>
+            </tr>
+            <tr>
+                <td>Email</td>
+                <td><input type="email" name="txt_mail" id="" value="{{data.commander_email}}" placeholder="Enter Email" required></td>
+            </tr>
+            <tr>
+                <td>Designation</td>
+                <td><select name="sel_des" id="">
+                    <option value="">Select Designation</option>
+                    {% for i in des %}
+                    <option {% if i.id == data.designation.id %}
+                            selected
+                            {% endif %} value="{{i.id}}">{{i.designation_name}}</option>
+                    {% endfor %}
+                </select></td>
+            </tr>
+            <tr>
+                <td colspan="2" align="center"><input type="submit" value="Update"></td>
+            </tr>
+        </table>
+    </form>
+    
+</body>
+</html>
+{% if msg %}
+<script>
+    alert("{{msg}}");
+    window.location="{% url 'Commander:Profile' %}"
+</script>
+{% endif %}

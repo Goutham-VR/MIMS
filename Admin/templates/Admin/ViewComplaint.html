@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=\, initial-scale=1.0">
+    <title>CommanderComplaint</title>
+</head>
+<body>
+   <form action="" method="post">
+    {% csrf_token %}
+     
+    <h3>Commander Complaint</h3>
+    <table border="1" align="center">
+        <tr>
+            <td>SL No</td>
+            <td>Title</td>
+            <td>Content</td>
+            <td>Date</td>
+            <td>Commander Name</td>
+            <td>Action</td>
+        </tr>
+         {% for i in cmp %}
+            <tr>
+                <td>{{forloop.counter}}</td>
+                <td>{{i.complaint_title}}</td>
+                <td>{{i.complaint_content}}</td>
+                <td>{{i.complaint_date}}</td>
+                <td>{{i.commander.commander_name}}</td>
+                <td><a href="{% url 'Admin:Reply' i.id %}">Reply</a></td>
+            </tr>
+            {% endfor %}
+    </table>
+
+    <h3>Solider Complaint</h3>
+
+    <table border="1" align="center">
+        <tr>
+            <td>SL No</td>
+            <td>Title</td>
+            <td>Content</td>
+            <td>Date</td>
+            <td>Soldier Name</td>
+            <td>Action</td>
+        </tr>
+         {% for i in sold %}
+            <tr>
+                <td>{{forloop.counter}}</td>
+                <td>{{i.complaint_title}}</td>
+                <td>{{i.complaint_content}}</td>
+                <td>{{i.complaint_date}}</td>
+                <td>{{i.soldier.soldier_name}}</td>
+                <td><a href="{% url 'Admin:Reply' i.id %}">Reply</a></td>
+            </tr>
+            {% endfor %}
+    </table>
+   </form>
+</body>
+</html>
+{% if msg %}
+<script>
+    alert("{{msg}}");
+    window.location="{% url 'Admin:viewcomplaint' %}"
+</script>
+{% endif %}

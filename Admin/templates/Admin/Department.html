@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=for, initial-scale=1.0">
+    <title>Department</title>
+</head>
+<body>
+    <form action="" method="post">
+        {% csrf_token %}
+
+        <table border="1" align="center">
+            <tr>
+                <td>Department</td>
+                <td><input type="text" name="txt_department" id="" value="{{data.department_name}}" placeholder="Enter Department" required></td>
+            </tr>
+            <tr>
+                <td colspan="2" align="center"><input type="submit" value="SUBMIT"></td>
+            </tr>
+        </table>
+        <br>
+        <table border="1" align="center">
+            <tr>
+                <td>SL NO</td>
+                <td>Department</td>
+                <td>Action</td>
+            </tr>
+            {% for i in dep %}
+            <tr>
+                <td>{{forloop.counter}}</td>
+                <td>{{i.department_name}}</td>
+                <td><a href="{% url 'Admin:deldep' i.id %}">Delete</a>
+                <a href="{% url 'Admin:editdep' i.id %}">Edit</a></td>
+            </tr>
+            {% endfor %}
+        </table>
+    </form>
+</body>
+</html>
+{% if msg %}
+<script>
+    alert("{{msg}}");
+    window.location="{% url 'Admin:Department' %}"
+</script>
+{% endif %}

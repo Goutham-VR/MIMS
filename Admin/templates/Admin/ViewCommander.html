@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ViewsCommander</title>
+</head>
+<body>
+    <h2 align="center">New Registration</h2>
+    <table border="1" align="center">
+        <tr>
+            <td>SL No</td>
+            <td>Name</td>
+            <td>Photo</td>
+            <td>Proof</td>
+            <td>Email</td>
+            <td>Designation</td>
+            <td>Action</td>
+        </tr>
+         {% for i in data %}
+            <tr>
+                <td>{{forloop.counter}}</td>
+                <td>{{i.commander_name}}</td>
+                <td>{{i.commander_photo}}</td>
+                <td>{{i.commander_proof}}</td>
+                <td>{{i.commander_email}}</td>
+                <td>{{i.designation.designation_name}}</td>
+                <td><a href="{% url 'Admin:Acceptcommander' i.id %}">Accept</a>
+                    <a href="{% url 'Admin:Rejectcommander' i.id %}">Reject</a></td>
+            </tr>
+            {% endfor %}
+    </table>
+    <br>
+    <h2 align="center">Verified Registration</h2>
+    <table border="1" align="center">
+        <tr>
+            <td>SL No</td>
+            <td>Name</td>
+            <td>Photo</td>
+            <td>Proof</td>
+            <td>Email</td>
+            <td>Designation</td>
+            <td>Action</td>
+        </tr>
+         {% for i in adata %}
+            <tr>
+                <td>{{forloop.counter}}</td>
+                <td>{{i.commander_name}}</td>
+                <td>{{i.commander_photo}}</td>
+                <td>{{i.commander_proof}}</td>
+                <td>{{i.commander_email}}</td>
+                <td>{{i.designation.designation_name}}</td>
+                <td>
+                    <a href="{% url 'Admin:Rejectcommander' i.id %}">Reject</a></td>
+            </tr>
+            {% endfor %}
+    </table>
+    <br>
+    <h2 align="center">Rejected Registration</h2>
+    
+    <table border="1" align="center">
+        <tr>
+            <td>SL No</td>
+            <td>Name</td>
+            <td>Photo</td>
+            <td>Proof</td>
+            <td>Email</td>
+            <td>Designation</td>
+            <td>Action</td>
+        </tr>
+         {% for i in rdata %}
+            <tr>
+                <td>{{forloop.counter}}</td>
+                <td>{{i.commander_name}}</td>
+                <td>{{i.commander_photo}}</td>
+                <td>{{i.commander_proof}}</td>
+                <td>{{i.commander_email}}</td>
+                <td>{{i.designation.designation_name}}</td>
+                <td><a href="{% url 'Admin:Acceptcommander' i.id %}">Accept</a>
+               </td>
+            </tr>
+            {% endfor %}
+    </table>
+</body>
+</html>
+{% if msg %}
+<script>
+    alert("{{msg}}");
+    window.location="{% url 'Admin:ViewCommander' %}"
+</script>
+{% endif %}

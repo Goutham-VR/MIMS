@@ -1,0 +1,20 @@
+<table border="1" align="center">
+        <tr>
+            <td>SL No</td>
+            <td>Name</td>
+            <td>Email</td>
+            <td>Designation</td>
+            <td>Commander</td>
+            <td>Action</td>
+        </tr>
+         {% for i in data %}
+            <tr>
+                <td>{{forloop.counter}}</td>
+                <td>{{i.soldier_name}}</td>
+                <td>{{i.soldier_mail}}</td>
+                <td>{{i.designation.designation_name}}</td>
+                <td>{{i.commander.commander_name}}</td>
+                <td></td>
+             </tr>
+            {% endfor %}
+    </table>

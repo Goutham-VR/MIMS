@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ViewFeedback</title>
+</head>
+<body>
+    <table>
+        <tr>
+            <td>SL No</td>
+            <td>Feedback</td>
+            <td>Name</td>
+        </tr>
+           {% for i in cmp %}
+            <tr>
+                <td>{{forloop.counter}}</td>
+                <td>{{i.feedback_data}}</td>
+                <td>{{i.feedback_name}}</td>
+                <td><a href="{% url 'Admin:delfdb' i.id %}">Delete</a></td>
+                
+            </tr>
+            {% endfor %}
+    </table>
+    
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+

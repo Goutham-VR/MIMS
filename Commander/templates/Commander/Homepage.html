@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DefenseNet | Military Secure Hub</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Orbitron', sans-serif;
+      background: #0a0f0a;
+      color: #d4d4d4;
+      overflow-x: hidden;
+    }
+    .glow-text {
+      text-shadow: 0 0 12px #76ff03, 0 0 22px #64dd17;
+    }
+    .hero {
+      background: rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(6px);
+      border-radius: 20px;
+      border: 2px solid rgba(118, 255, 3, 0.3);
+    }
+    .glow-card {
+      border: 2px solid rgba(118, 255, 3, 0.3);
+      box-shadow: 0 0 18px rgba(118, 255, 3, 0.2);
+      transition: all 0.3s ease-in-out;
+    }
+    .glow-card:hover {
+      box-shadow: 0 0 28px rgba(118, 255, 3, 0.8), inset 0 0 12px rgba(118, 255, 3, 0.4);
+      transform: translateY(-5px) scale(1.03);
+      border-color: #76ff03;
+    }
+    .alert-banner {
+      background: #2e3b2e;
+      color: #76ff03;
+      font-weight: bold;
+      text-transform: uppercase;
+      text-align: center;
+      padding: 10px;
+      box-shadow: 0 0 12px rgba(118, 255, 3, 0.5);
+    }
+    /* Fade Zoom Animation */
+    .fade-zoom-in {
+      opacity: 0;
+      transform: scale(0.85);
+      animation: fadeZoom 0.8s forwards ease-out;
+    }
+    @keyframes fadeZoom {
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+    /* Navbar Link Effect */
+    .nav-link {
+      position: relative;
+      transition: all 0.3s ease-in-out;
+      letter-spacing: 1px;
+    }
+    .nav-link::before {
+      content: "";
+      position: absolute;
+      bottom: -3px;
+      left: 0;
+      width: 0%;
+      height: 2px;
+      background: #76ff03;
+      transition: width 0.3s ease-in-out;
+    }
+    .nav-link:hover::before {
+      width: 100%;
+    }
+    @keyframes slideDown {
+      0% { opacity: 0; transform: translateY(-10px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    .animate-slideDown {
+      animation: slideDown 0.3s ease-in-out forwards;
+    }
+    #radarCanvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      background: #0a0f0a;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col relative">
+
+  <!-- Radar Canvas Background -->
+  <canvas id="radarCanvas"></canvas>
+
+  <!-- Restricted Banner -->
+  <div class="alert-banner">
+    ⚠️ RESTRICTED ACCESS — MILITARY PERSONNEL ONLY ⚠️
+  </div>
+
+  <!-- Navbar -->
+  <header class="fixed top-0 left-0 w-full z-50 bg-black/70 backdrop-blur-md shadow-md border-b border-lime-400">
+    <div class="flex items-center justify-between px-6 py-3">
+      <h1 class="text-2xl font-bold text-lime-400 glow-text tracking-wider">
+        DEFENSENET
+      </h1>
+
+      <nav class="hidden md:flex items-center space-x-6 text-lg">
+  <a href="{% url 'Commander:HomePage' %}" class="nav-link">Home</a>
+  <a href="{% url 'Commander:Adminlist' %}" class="nav-link">Admin List</a>
+  <a href="{% url 'Commander:Profile' %}" class="nav-link">Profile</a>
+  <a href="{% url 'Commander:Soldier' %}" class="nav-link">Soldiers</a>
+  <a href="{% url 'Commander:Complaint' %}" class="nav-link">Complaint</a>
+  <a href="{% url 'Commander:feedback' %}" class="nav-link">Feedback</a>
+  <a href="{% url 'Commander:ViewEvents' %}" class="nav-link">Events</a>
+  <a href="{% url 'Commander:Admin' %}" class="nav-link">Admin</a>
+</nav>
+
+
+      <button id="menuBtn" class="md:hidden text-lime-400 text-2xl focus:outline-none">
+        ☰
+      </button>
+    </div>
+
+    <div id="mobileMenu" class="hidden flex-col bg-black/90 backdrop-blur-lg text-lime-300 text-lg px-6 py-4 space-y-4 border-t border-lime-400 animate-slideDown">
+  <a href="{% url 'Commander:HomePage' %}" class="nav-link block">Home</a>
+  <a href="{% url 'Commander:Adminlist' %}" class="nav-link block">Admin List</a>
+  <a href="{% url 'Commander:Profile' %}" class="nav-link block">Profile</a>
+  <a href="{% url 'Commander:Soldier' %}" class="nav-link block">Soldiers</a>
+  <a href="{% url 'Commander:Complaint' %}" class="nav-link block">Complaint</a>
+  <a href="{% url 'Commander:feedback' %}" class="nav-link block">Feedback</a>
+  <a href="{% url 'Commander:ViewEvents' %}" class="nav-link block">Events</a>
+  <a href="{% url 'Commander:Admin' %}" class="nav-link block">Admin</a>
+</div>
+
+  </header>
+
+  <!-- Hero Section -->
+  <section id="home" class="flex-grow flex items-center justify-center text-center px-6 pt-28">
+    <div class="hero p-10 max-w-4xl">
+      <h2 id="scrambleIntro" class="text-5xl md:text-6xl font-bold mb-6 glow-text">Operational Security Network</h2>
+      <p class="text-xl text-gray-300 mb-8">Your gateway to encrypted communication and classified intel.</p>
+      <a href="#features" class="bg-lime-400 text-black font-semibold px-6 py-3 rounded-full shadow-lg hover:scale-105 transition-transform">Access Systems</a>
+    </div>
+  </section>
+
+  <!-- Mission Section -->
+  <section id="mission" class="px-10 py-16 text-center">
+    <h3 class="text-3xl font-bold text-lime-400 glow-text mb-6">Our Mission</h3>
+    <p class="text-lg text-gray-300 max-w-3xl mx-auto">
+      DefenseNet is a secure digital infrastructure for military communication, cyber-defense coordination, and real-time intel distribution.
+      We ensure encrypted data flow, mission-critical updates, and operational confidentiality.
+    </p>
+  </section>
+
+  <!-- Systems Section -->
+  <section id="features" class="px-10 py-20 grid md:grid-cols-3 gap-10 text-center relative z-10">
+    <div class="p-6 bg-black/40 backdrop-blur-md rounded-2xl glow-card">
+      <h3 class="card-title text-2xl font-semibold text-lime-400 mb-4">Encrypted Comms</h3>
+      <p>Military-grade messaging channels with end-to-end encryption.</p>
+    </div>
+    <div class="p-6 bg-black/40 backdrop-blur-md rounded-2xl glow-card">
+      <h3 class="card-title text-2xl font-semibold text-lime-400 mb-4">Live Intel</h3>
+      <p>Real-time intelligence updates from multiple surveillance feeds.</p>
+    </div>
+    <div class="p-6 bg-black/40 backdrop-blur-md rounded-2xl glow-card">
+      <h3 class="card-title text-2xl font-semibold text-lime-400 mb-4">Threat Tracking</h3>
+      <p>AI-powered threat analysis and early warning alerts.</p>
+    </div>
+  </section>
+
+  <!-- Intel Feed -->
+  <section id="intel" class="bg-black/50 px-8 py-12 text-center">
+    <h3 class="text-3xl font-bold text-lime-400 glow-text mb-6">Intel Feed</h3>
+    <marquee behavior="scroll" direction="left" scrollamount="6" class="text-lime-300">
+      🚨 ALERT: Perimeter breach simulation completed successfully | 📡 New encrypted satellite link established | 🛡️ Cybersecurity threat level: LOW
+    </marquee>
+  </section>
+
+  <!-- Secure Contact -->
+  <section id="contact" class="px-10 py-16 text-center">
+    <h3 class="text-3xl font-bold text-lime-400 glow-text mb-6">Secure Contact</h3>
+    <form class="max-w-lg mx-auto space-y-4">
+      <input type="text" placeholder="Rank & Name" class="w-full px-4 py-2 rounded bg-black/60 border border-lime-400 focus:outline-none focus:ring-2 focus:ring-lime-400">
+      <textarea placeholder="Encrypted Message" rows="4" class="w-full px-4 py-2 rounded bg-black/60 border border-lime-400 focus:outline-none focus:ring-2 focus:ring-lime-400"></textarea>
+      <button type="submit" class="bg-lime-400 text-black font-semibold px-6 py-3 rounded-full shadow-lg hover:scale-105 transition-transform">Transmit</button>
+    </form>
+  </section>
+
+  <footer class="bg-black/70 text-center py-6">
+    <p class="text-gray-400">&copy; 2025 DefenseNet — Authorized Use Only</p>
+  </footer>
+
+  <script>
+    // Mobile menu toggle
+    const menuBtn = document.getElementById("menuBtn");
+    const mobileMenu = document.getElementById("mobileMenu");
+    menuBtn.addEventListener("click", () => {
+      mobileMenu.classList.toggle("hidden");
+    });
+
+    // Fade in animation for hero and cards
+    window.onload = () => {
+      const hero = document.getElementById("scrambleIntro");
+      hero.classList.add("fade-zoom-in");
+      document.querySelectorAll(".glow-card").forEach((card, index) => {
+        setTimeout(() => card.classList.add("fade-zoom-in"), index * 200);
+      });
+    };
+
+    // Radar Animation
+    const radarCanvas = document.getElementById("radarCanvas");
+    const ctx = radarCanvas.getContext("2d");
+
+    function resizeRadar() {
+      radarCanvas.width = window.innerWidth;
+      radarCanvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resizeRadar);
+    resizeRadar();
+
+    let sweepAngle = 0;
+    const waves = [];
+
+    function animateRadar() {
+      ctx.clearRect(0, 0, radarCanvas.width, radarCanvas.height);
+
+      const cx = radarCanvas.width / 2;
+      const cy = radarCanvas.height / 2;
+      const maxRadius = Math.max(cx, cy);
+
+      // Grid
+      ctx.strokeStyle = "rgba(118,255,3,0.08)";
+      ctx.lineWidth = 1;
+      for (let r = 100; r < maxRadius; r += 100) {
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+      ctx.beginPath();
+      ctx.moveTo(cx, 0);
+      ctx.lineTo(cx, radarCanvas.height);
+      ctx.moveTo(0, cy);
+      ctx.lineTo(radarCanvas.width, cy);
+      ctx.stroke();
+
+      // Pulsating waves
+      waves.push({ radius: 0, alpha: 0.3 });
+      for (let i = waves.length - 1; i >= 0; i--) {
+        let w = waves[i];
+        ctx.beginPath();
+        ctx.arc(cx, cy, w.radius, 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(118,255,3,${w.alpha})`;
+        ctx.stroke();
+        w.radius += 1.5;
+        w.alpha -= 0.002;
+        if (w.alpha <= 0) waves.splice(i, 1);
+      }
+
+      // Rotating sweep with fade
+      const sweepGradient = ctx.createRadialGradient(cx, cy, 0, cx, cy, maxRadius);
+      sweepGradient.addColorStop(0, "rgba(118,255,3,0.3)");
+      sweepGradient.addColorStop(1, "rgba(118,255,3,0)");
+      ctx.fillStyle = sweepGradient;
+
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.arc(cx, cy, maxRadius, sweepAngle, sweepAngle + Math.PI / 12);
+      ctx.closePath();
+      ctx.fill();
+
+      sweepAngle += 0.02;
+      requestAnimationFrame(animateRadar);
+    }
+
+    animateRadar();
+  </script>
+</body>
+</html>

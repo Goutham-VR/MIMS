@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <form action="" method="post">
+        {% csrf_token %}
+        <table border="1" align="center">
+            <tr>
+                <td>Email</td>
+                <td><input type="email" name="txt_mail" id=""></td>
+            </tr>
+            <tr>
+                <td>Password</td>
+                <td><input type="password" name="txt_pwd" id=""></td>
+            </tr>
+            <tr>
+                <td colspan="2" align="center"><input type="submit" value="SUBMIT"></td>
+            </tr>
+        </table>
+    </form>
+
+</body>
+<canvas id="radarCanvas"></canvas>
+
+<style>
+  #radarCanvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background: #0a0f0a;
+  }
+</style>
+
+<script>
+  const radarCanvas = document.getElementById("radarCanvas");
+  const ctx = radarCanvas.getContext("2d");
+
+  function resizeRadar() {
+    radarCanvas.width = window.innerWidth;
+    radarCanvas.height = window.innerHeight;
+  }
+  window.addEventListener("resize", resizeRadar);
+  resizeRadar();
+
+  let sweepAngle = 0;
+  const waves = [];
+
+  function animateRadar() {
+    ctx.clearRect(0, 0, radarCanvas.width, radarCanvas.height);
+
+    const cx = radarCanvas.width / 2;
+    const cy = radarCanvas.height / 2;
+    const maxRadius = Math.max(cx, cy);
+
+    // --- Draw Grid ---
+    ctx.strokeStyle = "rgba(118,255,3,0.08)";
+    ctx.lineWidth = 1;
+    for (let r = 100; r < maxRadius; r += 100) {
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+    ctx.beginPath();
+    ctx.moveTo(cx, 0);
+    ctx.lineTo(cx, radarCanvas.height);
+    ctx.moveTo(0, cy);
+    ctx.lineTo(radarCanvas.width, cy);
+    ctx.stroke();
+
+    // --- Pulsating Radar Waves ---
+    waves.push({ radius: 0, alpha: 0.3 });
+    for (let i = waves.length - 1; i >= 0; i--) {
+      let w = waves[i];
+      ctx.beginPath();
+      ctx.arc(cx, cy, w.radius, 0, Math.PI * 2);
+      ctx.strokeStyle = `rgba(118,255,3,${w.alpha})`;
+      ctx.stroke();
+      w.radius += 1.5;
+      w.alpha -= 0.002;
+      if (w.alpha <= 0) waves.splice(i, 1);
+    }
+
+    // --- Rotating Sweep ---
+    const sweepGradient = ctx.createRadialGradient(cx, cy, 0, cx, cy, maxRadius);
+    sweepGradient.addColorStop(0, "rgba(118,255,3,0.3)");
+    sweepGradient.addColorStop(1, "rgba(118,255,3,0)");
+    ctx.fillStyle = sweepGradient;
+
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.arc(cx, cy, maxRadius, sweepAngle, sweepAngle + Math.PI / 12);
+    ctx.closePath();
+    ctx.fill();
+
+    sweepAngle += 0.02;
+    requestAnimationFrame(animateRadar);
+  }
+
+  animateRadar();
+</script>
+</html>
+{% if msg %}
+<script>
+    alert("{{msg}}");
+    window.location="{% url 'Guest:Login' %}"
+</script>
+{% endif %}
